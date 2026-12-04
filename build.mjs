@@ -100,7 +100,7 @@ function render(lang, dictionary) {
       </div>
       <div class="shell hero-shell">
         <div class="hero-copy">
-          <p class="index" lang="en" dir="ltr">00 / COMMAND CENTER</p>
+          <p class="index" lang="en" dir="ltr">00 / HELLO, WORLD_</p>
           <h1>${t('brand.full')}</h1>
           <p class="hero-role">${t('hero.eyebrow')}</p>
           <p class="hero-lead">${t('hero.tagline')}</p>
@@ -125,10 +125,10 @@ function render(lang, dictionary) {
           ${[1, 2, 3].map((i) => `<p>${t('about.p' + i)}</p>`).join('')}
           <dl class="stats">${stats.map((value, i) => `<div><dt>${t('about.stat' + (i + 1) + 'Label')}</dt><dd dir="ltr">${value}</dd></div>`).join('')}</dl>
         </div>
-        <figure class="portrait card">
-          <img src="${profile.portrait}" alt="${attr('brand.full')}" width="1024" height="1024" loading="lazy">
-          <figcaption><span>${t('brand.full')}</span><span dir="ltr">.NET</span></figcaption>
-        </figure>
+        <picture class="about-visual card">
+          <source media="(prefers-reduced-motion: reduce), print" srcset="${profile.codingStill}">
+          <img src="${profile.codingAnimation}" alt="${attr('about.visualAlt')}" width="432" height="432" loading="lazy">
+        </picture>
       </div>
     </section>
     <section id="skills" class="section shell" aria-labelledby="skills-title">
@@ -138,10 +138,17 @@ function render(lang, dictionary) {
     </section>
     <section id="experience" class="section shell" aria-labelledby="experience-title">
       ${head('experience', '03', 'MISSION LOG', 'experience.heading', 'experience.description')}
-      <ol class="timeline">
+      <ol class="timeline work-timeline">
         <li class="timeline-item">
           <article class="card timeline-card" data-spotlight>
-            <header><div><h3>${t('experience.refhub.role')}</h3>${external(profile.refhub, 'RefHub', 'text-link')}</div><span class="date"><i class="status-dot" aria-hidden="true"></i>${t('experience.refhub.duration')}</span></header>
+            <header><div><h3>${t('experience.emrc.role')}</h3>${external(profile.emrc, dictionary['experience.emrc.company'], 'text-link')}</div><span class="date"><i class="status-dot" aria-hidden="true"></i>${t('experience.emrc.duration')}</span></header>
+            <p>${t('experience.emrc.summary')}</p>
+            ${tags(['Frontend', 'Backend', 'SQL Server'])}
+          </article>
+        </li>
+        <li class="timeline-item">
+          <article class="card timeline-card" data-spotlight>
+            <header><div><h3>${t('experience.refhub.role')}</h3>${external(profile.refhub, 'RefHub', 'text-link')}</div><span class="date">${t('experience.refhub.duration')}</span></header>
             <p>${t('experience.refhub.summary')}</p>
             ${tags(workTags)}
             <details class="disclosure"><summary>${t('work.details')}</summary>
